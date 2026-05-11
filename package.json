@@ -1,0 +1,49 @@
+{
+  "name": "@dhipskind253/mysql-mcp",
+  "version": "0.1.0",
+  "description": "Read-only MySQL MCP server. Connection details are loaded from AWS Secrets Manager — never from disk or env.",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mysql",
+    "aws",
+    "aws-secrets-manager",
+    "claude",
+    "read-only"
+  ],
+  "homepage": "https://github.com/dhipskind253/mysql-mcp#readme",
+  "bugs": {
+    "url": "https://github.com/dhipskind253/mysql-mcp/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dhipskind253/mysql-mcp.git"
+  },
+  "license": "MIT",
+  "author": "dhipskind253",
+  "type": "module",
+  "bin": {
+    "mysql-mcp": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "scripts": {
+    "build": "tsc && chmod +x dist/index.js",
+    "prepublishOnly": "npm run build"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@aws-sdk/client-secrets-manager": "^3.620.0",
+    "@modelcontextprotocol/sdk": "^1.0.4",
+    "mysql2": "^3.11.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.4"
+  }
+}
