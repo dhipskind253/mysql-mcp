@@ -47,7 +47,8 @@ The secret must be JSON with these fields:
         "AWS_ACCOUNT_ID": "123456789012",
         "SECRET_NAME": "prod/mysql/readonly",
         "AWS_REGION": "us-west-2",
-        "SSL": "true"
+        "SSL": "true",
+        "SSL_REJECT_UNAUTHORIZED": "false"
       }
     }
   }
