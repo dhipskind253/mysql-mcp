@@ -18,6 +18,8 @@ const cfg = {
   secretName: requireEnv("SECRET_NAME"),
   awsRegion: requireEnv("AWS_REGION"),
   ssl: process.env.SSL?.toLowerCase() !== "false",
+  sslRejectUnauthorized:
+    process.env.SSL_REJECT_UNAUTHORIZED?.toLowerCase() !== "false",
 };
 
 const db = new DbManager(cfg);

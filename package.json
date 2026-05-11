@@ -1,6 +1,6 @@
 {
   "name": "@dhipskind253/mysql-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Read-only MySQL MCP server. Connection details are loaded from AWS Secrets Manager — never from disk or env.",
   "keywords": [
     "mcp",

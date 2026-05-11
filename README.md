@@ -17,6 +17,7 @@ npx @dhipskind253/mysql-mcp
 | `SECRET_NAME` | Name of the secret in Secrets Manager |
 | `AWS_REGION` | AWS region (e.g. `us-east-1`) |
 | `SSL` | Enable/disable SSL (default: `true`). Set to `false` to disable. |
+| `SSL_REJECT_UNAUTHORIZED` | Verify the server cert chain (default: `true`). Set to `false` to keep TLS encryption but skip chain validation — needed for servers with self-signed or internal-CA certs. |
 
 ### Secret format
 

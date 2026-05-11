@@ -7,7 +7,10 @@ import {
 } from "./aws.js";
 import { assertReadOnly, escapeIdent } from "./validation.js";
 
-export type DbManagerConfig = AwsConfig & { ssl: boolean };
+export type DbManagerConfig = AwsConfig & {
+  ssl: boolean;
+  sslRejectUnauthorized: boolean;
+};
 
 const SECRET_ERROR_PREFIXES = [
   "[AWS_AUTH_REQUIRED]",
@@ -49,7 +52,9 @@ export class DbManager {
         password: this.secret.password,
         waitForConnections: true,
         connectionLimit: 5,
-        ssl: this.cfg.ssl ? { rejectUnauthorized: true } : undefined,
+        ssl: this.cfg.ssl
+          ? { rejectUnauthorized: this.cfg.sslRejectUnauthorized }
+          : undefined,
       };
       this.pool = mysql.createPool(opts);
       // verify connectivity
