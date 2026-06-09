@@ -2,6 +2,7 @@
 
 Read-only MySQL [MCP](https://modelcontextprotocol.io/) server.  
 Connection credentials are loaded from **AWS Secrets Manager** — never from disk or environment variables.
+This is a light-weight mcp meant for local development use. It avoids database credentials in your agent config, works nicely with a credential process and tools like aws-vault, and allows for readonly database access and schema discovery.
 
 ## Quick start
 
